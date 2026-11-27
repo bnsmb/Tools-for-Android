@@ -5,7 +5,8 @@ This repository contains the source code for tools I've developed for Android
 | Tool | OS | Description | comment |
 | ---| ---| ---|  ---|
 | avc2inject | Android | a simple program to convert **avc: denied** messages for SELinux violations<br> to **magisk** or **inject-policy** commands <br> see http://bnsmb.de/My_HowTos_for_Android.html#How_to_add_SELinux_policies_to_the_running_Android_OS | | 
-| usbreset | Linux | simple program to reset the USB port used to connect to an Android phone <br> see http://bnsmb.de/My_HowTos_for_Android.html#How_to_reset_the_USB_port_used_to_connect_an_Android_phone| | 
+| usbreset | Linux | simple program to reset the USB port used to connect to an Android phone <br> see http://bnsmb.de/My_HowTos_for_Android.html#How_to_reset_the_USB_port_used_to_connect_an_Android_phone | | 
+| zramctl | Android | **zramctl** for Android <br> see http://bnsmb.de/My_HowTos_for_Android.html#How_to_use_a_compressed_zram_device_as_swap_device_in_Android | |
 
 **Notes**
 
