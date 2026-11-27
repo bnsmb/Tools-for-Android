@@ -1,0 +1,11 @@
+
+Build Instructions
+
+Get the source files for util-linux from 
+
+https://github.com/util-linux 
+
+and replace the file sys-utils/zramctl.c with the file zramctl.c from this repository.
+
+
+
