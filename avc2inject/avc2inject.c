@@ -2,18 +2,25 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include <unistd.h>
 
 #define MAX_LINE 8192
 #define MAX_PERMS 64
 #define MAX_PERM_LEN 32
 #define MAX_RULES 8192
 
-#define PROG_VERSION "1.2.0"
+#define PROG_VERSION "1.3.4"
 #define DEFAULT_POLICY "/data/local/tmp/policy"
 #define DEFAULT_OUTPUT "/data/local/tmp/policy"
+#define LIVE_POLICY    "/sys/fs/selinux/policy"
+#define DEFAULT_MAGISKPOLICY "/product/bin/magiskpolicy"
 
 static const char *g_policy_path = DEFAULT_POLICY;
 static const char *g_output_path = DEFAULT_OUTPUT;
+static int g_direct_load = 0;
+
+static char g_sepolicy_inject[4096] = "sepolicy-inject";
+static char g_magiskpolicy[4096]    = DEFAULT_MAGISKPOLICY;
 
 struct rule {
     char scontext[256];
@@ -24,6 +31,33 @@ struct rule {
 
 static struct rule g_seen[MAX_RULES];
 static int g_seen_count = 0;
+
+/* Resolve a program name via PATH. Returns 1 and fills out if found,
+ * 0 otherwise. */
+static int find_in_path(const char *name, char *out, size_t out_size) {
+    const char *path = getenv("PATH");
+    if (!path) return 0;
+
+    char *copy = strdup(path);
+    if (!copy) return 0;
+
+    int found = 0;
+    char *save = NULL;
+    for (char *dir = strtok_r(copy, ":", &save); dir; dir = strtok_r(NULL, ":", &save)) {
+        if (*dir == '\0') dir = ".";
+        char candidate[4096];
+        int n = snprintf(candidate, sizeof(candidate), "%s/%s", dir, name);
+        if (n < 0 || (size_t)n >= sizeof(candidate)) continue;
+        if (access(candidate, X_OK) == 0) {
+            strncpy(out, candidate, out_size - 1);
+            out[out_size - 1] = '\0';
+            found = 1;
+            break;
+        }
+    }
+    free(copy);
+    return found;
+}
 
 static int extract_context(const char *line, const char *key, char *out, size_t out_size) {
     const char *start = strstr(line, key);
@@ -145,12 +179,19 @@ static void print_command(const char *scontext, const char *tcontext, const char
             comma_perms[j++] = (perms[i] == ' ') ? ',' : perms[i];
         }
         comma_perms[j] = '\0';
-        printf("sepolicy-inject -s %s -t %s -c %s -p %s -P %s -o %s\n",
-               scontext, tcontext, tclass, comma_perms,
-               g_policy_path, g_output_path);
+
+        if (g_direct_load) {
+            printf("%s -s %s -t %s -c %s -p %s -P %s -l\n",
+                   g_sepolicy_inject, scontext, tcontext, tclass, comma_perms,
+                   g_policy_path);
+        } else {
+            printf("%s -s %s -t %s -c %s -p %s -P %s -o %s\n",
+                   g_sepolicy_inject, scontext, tcontext, tclass, comma_perms,
+                   g_policy_path, g_output_path);
+        }
     } else if (format == 2) {
-        printf("/product/bin/magiskpolicy --live 'allow %s %s %s { %s }'\n",
-               scontext, tcontext, tclass, perms);
+        printf("%s --live 'allow %s %s %s { %s }'\n",
+               g_magiskpolicy, scontext, tcontext, tclass, perms);
     } else {
         printf("allow %s %s:%s { %s };\n",
                scontext, tcontext, tclass, perms);
@@ -161,9 +202,12 @@ static void print_help(const char *prog) {
     printf("Usage: %s [OPTIONS] [-i <inputfile>]\n", prog);
     printf("Version: %s\n\n", PROG_VERSION);
     printf("Options:\n");
-    printf("      --sepolicy-inject    Emit sepolicy-inject commands\n");
+    printf("      --sepolicy-inject    Emit sepolicy-inject commands (direct-load form:\n");
+    printf("                           -P %s -l)\n", LIVE_POLICY);
     printf("  -S, --sepolicy-script    Emit sepolicy-inject commands wrapped in a\n");
     printf("                           copy / inject / copy-back / load_policy script\n");
+    printf("                           (uses -P/-o; overrides direct-load)\n");
+    printf("  -L, --direct-load        Same as --sepolicy-inject; kept for clarity\n");
     printf("      --magisk             Emit magiskpolicy --live commands\n");
     printf("  -i, --input FILE         Read AVC denials from FILE instead of stdin\n");
     printf("  -P, --policy PATH        Policy file for sepolicy-inject [default: %s]\n", DEFAULT_POLICY);
@@ -171,6 +215,8 @@ static void print_help(const char *prog) {
     printf("  -V, --version            Print version and exit\n");
     printf("  -h, --help               Show this help\n\n");
     printf("Default input: stdin\n");
+    printf("Without -L, -P or -o, only the missing SELinux rules are printed.\n");
+    printf("sepolicy-inject and magiskpolicy are resolved via PATH if available.\n");
     printf("Only lines containing both \"avc:\" and \"denied\" are processed.\n");
     printf("Duplicate rules are printed only once (permissions are normalized).\n");
 }
@@ -183,9 +229,12 @@ int main(int argc, char *argv[]) {
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--sepolicy-inject") == 0) {
             format = 1;
+            g_direct_load = 1;
         } else if (strcmp(argv[i], "-S") == 0 || strcmp(argv[i], "--sepolicy-script") == 0) {
             format = 1;
             script_mode = 1;
+        } else if (strcmp(argv[i], "-L") == 0 || strcmp(argv[i], "--direct-load") == 0) {
+            g_direct_load = 1;
         } else if (strcmp(argv[i], "--magisk") == 0) {
             format = 2;
         } else if ((strcmp(argv[i], "-i") == 0 || strcmp(argv[i], "--input") == 0) && i + 1 < argc) {
@@ -205,6 +254,20 @@ int main(int argc, char *argv[]) {
             fprintf(stderr, "Try '%s --help' for more information.\n", argv[0]);
             return 2;
         }
+    }
+
+    if (g_direct_load) {
+        g_policy_path = LIVE_POLICY;
+        format = (format == 2) ? 2 : 1;  /* direct-load implies sepolicy-inject, unless magisk */
+        script_mode = 0;                 /* no cp/load_policy wrapper commands */
+    }
+
+    /* Resolve external tools via PATH. Fall back to the bare name for
+     * sepolicy-inject and to the default path for magiskpolicy. */
+    find_in_path("sepolicy-inject", g_sepolicy_inject, sizeof(g_sepolicy_inject));
+    if (!find_in_path("magiskpolicy", g_magiskpolicy, sizeof(g_magiskpolicy))) {
+        strncpy(g_magiskpolicy, DEFAULT_MAGISKPOLICY, sizeof(g_magiskpolicy) - 1);
+        g_magiskpolicy[sizeof(g_magiskpolicy) - 1] = '\0';
     }
 
     FILE *fp = stdin;
@@ -249,11 +312,10 @@ int main(int argc, char *argv[]) {
     }
 
     if (script_mode) {
-        printf("cp %s /sys/fs/selinux/policy\n", g_output_path );
+        printf("cp %s /sys/fs/selinux/policy\n", g_output_path);
         printf("load_policy /sys/fs/selinux/policy\n");
     }
 
     if (fp != stdin) fclose(fp);
     return 0;
 }
-
