@@ -15,3 +15,6 @@ Compiled binaries for Android on **arm64** CPUs are in the directory **./bin/and
 
 The source code for the binary **mount_dynamic_partitions** (see [here](http://bnsmb.de/My_HowTos_for_Android.html#How_to_access_the_system_partition_while_the_phone_is_booted_into_the_LineageOS_recovery_-_2_-)) is in the repository https://github.com/bnsmb/parse-android-dynparts-for-Android
 
+Other binaries for Android on **arm64** CPUs are in this GitHub repository:
+
+https://github.com/bnsmb/binaries-for-Android
