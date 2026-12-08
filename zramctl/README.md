@@ -19,23 +19,23 @@ Download the source files for util-linux from the repository https://github.com/
 Apply the patches from Termux for util-linux:  https://github.com/termux/termux-packages/tree/master/packages/util-linux
 
 Create the configure script with 
-
+```
 ./autogen.sh
-
+```
 and execute the script
-
-myconfigure 
-
+```
+./myconfigure 
+```
 from this repository to configure the source
 
 
 Then compile the zramctl binary with
-
+```
 make zramctl
-
+```
 When the make is successfully done, create the final zramctl binary using the script
-
-compile_zramctl.sh
-
+```
+./compile_zramctl.sh
+```
 from this repository
 
