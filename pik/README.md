@@ -4,7 +4,7 @@ This is an Android-specific modification of **pik**, originally developed by [ja
 
 The following changes have been made:
 
-- Replaced `crossterm` with the alternative crate [crossterm-rs](https://github.com/crossterm-rs).
+- Replaced [crossterm](https://github.com/crossterm-rs) with the **crossterm** crate from https://github.com/shashankswe2020-ux/rigspark.
 - Added a dummy implementation of the `arboard` crate to satisfy the clipboard dependencies. **Clipboard support is therefore not functional in this build.**
 - Modified process information retrieval to correctly resolve usernames and identify the network ports used by individual processes on Android.
 - The default if executed as user **root** is to show all processes (parameter **-o=false**)
