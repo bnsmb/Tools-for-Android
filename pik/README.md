@@ -7,6 +7,8 @@ The following changes have been made:
 - Replaced `crossterm` with the alternative crate [crossterm-rs](https://github.com/crossterm-rs).
 - Added a dummy implementation of the `arboard` crate to satisfy the clipboard dependencies. **Clipboard support is therefore not functional in this build.**
 - Modified process information retrieval to correctly resolve usernames and identify the network ports used by individual processes on Android.
+- The default if executed as user **root** is to show all processes (parameter **-o=false**)
+- the version string printed if called with the parameter **--version** is **1.0.1-android**
 
 ### Important Notice
 
