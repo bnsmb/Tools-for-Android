@@ -10,11 +10,21 @@ The following changes have been made:
 - The default if executed as user **root** is to show all processes (parameter **-o=false**)
 - the version string printed if called with the parameter **--version** is **1.0.1-android**
 
+### Screenshots
+
+**pik** executed as user **shell**:
+
+<img width="3210" height="870" alt="image" src="https://github.com/user-attachments/assets/b5c7bbd2-8171-452b-b169-588476494423" />
+
+**pik** executed as user **root**:
+
+<img width="3210" height="986" alt="image" src="https://github.com/user-attachments/assets/4aded5e7-a739-4d1c-9259-05fbbeb54585" />
+
 ### Important Notice
 
 **This source code is intended exclusively for Android and cannot be compiled for any other operating system.**
 
-If you want to build pik for Linux, macOS, Windows, or another non-Android platform, please download the original source code from:
+If you want to build **pik** for Linux, macOS, Windows, or another non-Android platform, please download the original source code from:
 
 https://github.com/jacek-kurlit/pik
 
