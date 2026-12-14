@@ -1,0 +1,19 @@
+This is an Android-specific modification of **pik**, originally developed by [jacek-kurlit](https://github.com/jacek-kurlit/pik).
+
+### Modifications
+
+The following changes have been made:
+
+- Replaced `crossterm` with the alternative crate [crossterm-rs](https://github.com/crossterm-rs).
+- Added a dummy implementation of the `arboard` crate to satisfy the clipboard dependencies. **Clipboard support is therefore not functional in this build.**
+- Modified process information retrieval to correctly resolve usernames and identify the network ports used by individual processes on Android.
+
+### Important Notice
+
+**This source code is intended exclusively for Android and cannot be compiled for any other operating system.**
+
+If you want to build pik for Linux, macOS, Windows, or another non-Android platform, please download the original source code from:
+
+https://github.com/jacek-kurlit/pik
+
+
