@@ -17,5 +17,5 @@ xtrnaw7@t15g /data/develop/git_repos/Tools-for-Android/getpwuid]$ diff my_getpwu
 [xtrnaw7@t15g /data/develop/git_repos/Tools-for-Android/getpwuid]$ 
 ```
 
-To use the modified function, add the object file to the link command BEFORE the library with the original `getpwuid` function
+To use the modified function, add the object file to the link command. The original `getpwuid` function is defined in the library `libc.so` - that function will not be used anymore in this case.
 
