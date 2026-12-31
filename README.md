@@ -1,5 +1,5 @@
 # Tools-for-Android
-This repository contains the source code for tools I've developed for Android
+This repository contains the source code for tools I've developed for Android and also some additional source files for Unix tools that I compiled for Android
 
 
 | Tool | OS | Description | comment |
@@ -7,6 +7,7 @@ This repository contains the source code for tools I've developed for Android
 | avc2inject | Android | a simple program to convert **avc: denied** messages for SELinux violations<br> to **magisk** or **inject-policy** commands <br> see http://bnsmb.de/My_HowTos_for_Android.html#How_to_add_SELinux_policies_to_the_running_Android_OS | | 
 | load_policy | Android | a simple program to load SELinux rules<br> see http://bnsmb.de/My_HowTos_for_Android.html#How_to_add_SELinux_policies_to_the_running_Android_OS <br>**Note:** use only if there is no load_policy executable in the installed Android OS | | 
 | pik | Android | source code for pik from<br>https://github.com/jacek-kurlit/pik <br>modified for Android | | 
+| tmux | Android | add source for tmux | see the the comments in the file | 
 | usbreset | Linux | simple program to reset the USB port used to connect to an Android phone <br> see http://bnsmb.de/My_HowTos_for_Android.html#How_to_reset_the_USB_port_used_to_connect_an_Android_phone | | 
 | zramctl | Android | **zramctl** for Android <br> see http://bnsmb.de/My_HowTos_for_Android.html#How_to_use_a_compressed_zram_device_as_swap_device_in_Android | |
 
