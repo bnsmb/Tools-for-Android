@@ -4,7 +4,7 @@ This repository contains the source code for tools I've developed for Android an
 
 | Tool | OS | Description | 
 | ---| ---| ---| 
-| android_env_wrapper | a .o file with a wrapper for getenv <br>this is work in progress
+| android_env_wrapper | Android | an object file with a wrapper for getenv <br>this is work in progress
 | avc2inject | Android | a simple program to convert **avc: denied** messages for SELinux violations<br> to **magisk** or **inject-policy** commands <br> see http://bnsmb.de/My_HowTos_for_Android.html#How_to_add_SELinux_policies_to_the_running_Android_OS |
 | getpwuid | Android | a getpwuid version that returns a writable directory as home directory of a user |
 | load_policy | Android | a simple program to load SELinux rules<br> see http://bnsmb.de/My_HowTos_for_Android.html#How_to_add_SELinux_policies_to_the_running_Android_OS <br>**Note:** use only if there is no load_policy executable in the installed Android OS |
