@@ -15,7 +15,7 @@ $CC ./android_env_wrapper.o \<other object files, libaries, and switches to link
 
 See <a href="#environment_variables">below</a> for list of environment variables supported by **android_env_wrapper.c**. 
 
-See the source code in the file <a href="./android_env_wrapper.c">/android_env_wrapper.c</a> for instructions to add other environment 
+See the source code in the file <a href="./android_env_wrapper.c">android_env_wrapper.c</a> for instructions to add other environment 
 variables to the code.
 
 To test the function in **android_env_wrapper.c** set the environment variable `VERBOSE` to a non-empty value before starting the executable -- the 
@@ -168,3 +168,7 @@ If the environment variable `VIMRUNTIME` is unset or empty, the function tries t
 	/product/usr/share/vim
 
 **Note:** This environment variable is used exclusively by **vim** and is provided here solely as an example.
+
+**Note**
+
+In the directory <a href="./v1.00">./v1.00</a> is my first attempt to solve the “problem”—the source file in that directory replaces the libc function `getenv` to implement the default values. In principle, this works; however, many programs also use other methods to read the environment, and then the program receives different values for the environment variables.
