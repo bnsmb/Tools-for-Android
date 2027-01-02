@@ -156,7 +156,7 @@ If the environment variable `VIMRUNTIME` is unset or empty, the function tries t
 
 ## Using the constructor for an existing executable
 
-To use the feature with an existing executable file without relinking it, you can use Android's preload feature.
+To use the constructor with an existing executable file without relinking it, you can use Android's preload feature.
 
 **Example:**
 ```
