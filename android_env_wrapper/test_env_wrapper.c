@@ -21,6 +21,14 @@
  *   in the environment BEFORE the program started, e.g.:
  *       VERBOSE=1 ./test_env_wrapper TERM
  *   Setting VERBOSE inside main() is too late for the constructor.
+ * 
+ * Credits
+ *   This source code was written with the help of https://chat.deepseek.com/
+ * 
+ * History
+ *   02.01.2026 1.0.0
+ *     initial version
+
  */
 
 #define _GNU_SOURCE

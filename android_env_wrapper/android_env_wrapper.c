@@ -19,6 +19,13 @@
  * The constructor is placed in .init_array, which the linker always
  * keeps. No special flags like --no-as-needed are required.
  *
+ * Credits
+ *   This source code was written with the help of https://chat.deepseek.com/
+ * 
+ * History
+ *   02.01.2026 1.0.0
+ *     initial version
+ * 
  * ---------------------------------------------------------------------
  * HOW TO ADD A NEW VARIABLE
  * ---------------------------------------------------------------------
