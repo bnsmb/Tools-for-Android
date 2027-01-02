@@ -10,7 +10,7 @@ needed - just link the object file **android_env_wrapper.o**.
 **Example:**
 
 ```
-$CC ./android_env_wrapper.o \<other object files, libaries, and switches to link the executable\> ...
+$CC ./android_env_wrapper.o <other object files, libaries, and switches to link the executabl\> ...
 ```
 
 See <a href="#environment_variables">below</a> for list of environment variables supported by **android_env_wrapper.c**. 
