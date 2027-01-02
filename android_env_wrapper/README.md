@@ -210,7 +210,7 @@ VLOG: VIMRUNTIME=/data/local/tmp/sysroot/usr/share/vim (default, directory exist
 ASUS_I006D:/data/local/tmp $
 ```
 
-A **patchelf** binary for **arm64** CPUs is available here: http://bnsmb.de/files/public/Android/binaries_for_arm64/patchelf-0.19.1
+A **patchelf** binary for **arm64** CPUs is available here: https://bnsmb.de/files/public/Android/binaries_for_arm64/patchelf-0.19.1
 
 
 ----
