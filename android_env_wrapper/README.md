@@ -1,9 +1,9 @@
 
 # android_env_wrapper.c – a wrapper function for executables that sets default values for environment variables
 
-**android_env_wrapper.c** contains code to set default values for a fixed set of environment variables by calling 'setenv()' from a constructor function. 
+**android_env_wrapper.c** contains code to set default values for a fixed set of environment variables by calling `setenv()` from a constructor function. 
 
-The constructor run automatically before 'main()', so the defaults are in place when the program starts. No changes to the target program's source code are
+The constructor run automatically before `main()`, so the defaults are in place when the program starts. No changes to the target program's source code are
 needed - just link the object file **android_env_wrapper.o**.
 
 
@@ -15,10 +15,10 @@ $CC ./android_env_wrapper.o \<other object files, libaries, and switches to link
 
 See <a href="#environment_variables">below</a> for list of environment variables supported by **android_env_wrapper.c**. 
 
-See the source code in the file <a hrefe="./android_env_wrapper.c">/android_env_wrapper.c</a> for instructions to add other environment 
+See the source code in the file <a href="./android_env_wrapper.c">/android_env_wrapper.c</a> for instructions to add other environment 
 variables to the code.
 
-To test the function in **android_env_wrapper.c** set the environment variable 'VERBOSE' to a non-empty value before starting the executable -- the 
+To test the function in **android_env_wrapper.c** set the environment variable `VERBOSE` to a non-empty value before starting the executable -- the 
 function then prints debug messages to STDERR -- example:
 
 ```
@@ -71,7 +71,7 @@ HOME             = /data/local/tmp/sysroot/home/shell
 ```
 
 
-To disable the new functionality, set the environment variable 'ANDROID_ENV_WRAPPER_DISABLE' to **1** before starting the executable.
+To disable the new functionality, set the environment variable `ANDROID_ENV_WRAPPER_DISABLE` to **1** before starting the executable.
 
 
 To use the feature with an existing executable file without relinking it, you can use Android's preload feature.
@@ -102,20 +102,20 @@ The script <a href="./make_android_env_wrapper.so.sh">make_android_env_wrapper.s
 
 
 
-## Supported enviroment variables
+## Supported environment variables
 <a name="environment_variables"></a>
 
 Currently these environment variables are set in **android_env_wrapper.c**:
 
 ### HOME
 
-If the environment variable 'HOME' is not set or is set to “/”, 'HOME' is set to **/data/local/tmp/sysroot/home/\<username\>**.
+If the environment variable `HOME` is not set or is set to “/”, `HOME` is set to **/data/local/tmp/sysroot/home/\<username\>**.
 if this directory does not exist, **/data/local/tmp** is used.
 
 
 ### TERMINFO
 
-If the environment variable 'TERMINFO' is unset or empty, the terminfo database is searched in this order:
+If the environment variable `TERMINFO` is unset or empty, the terminfo database is searched in this order:
 
     /data/local/tmp/usr/share/terminfo
     /data/local/tmp/sysroot/etc/terminfo
@@ -126,12 +126,12 @@ If the environment variable 'TERMINFO' is unset or empty, the terminfo database 
 
 ### TERM
 
-If the environment variable 'TERMINFO' is unset or empty,, 'TERM' is set to **xterm-256color**.
+If the environment variable `TERMINFO` is unset or empty,, `TERM` is set to **xterm-256color**.
 
 
 ### SSL_CERT_FILE
 
-If the environment variable 'SSL_CERT_FILE' is not set, the certificate bundle file is searched in this order:
+If the environment variable `SSL_CERT_FILE` is not set, the certificate bundle file is searched in this order:
 
     ./ca-certificates.crt
     $HOME/ca-certificates.crt
@@ -141,7 +141,7 @@ If the environment variable 'SSL_CERT_FILE' is not set, the certificate bundle f
 
 ### TMUX_TMPDIR
 
-If the environment variable 'TMUX_TMPDIR' is unset or empty, the function tries to determine a usable directory in this order:
+If the environment variable `TMUX_TMPDIR` is unset or empty, the function tries to determine a usable directory in this order:
 
     TMPDIR (if set, non-empty, exists, and a Unix-domain socket can be created in it)
     TMP (same checks as TMPDIR)
@@ -158,13 +158,13 @@ This matches what tmux requires at runtime. Directories where the current user c
 
 ### VIMRUNTIME
 
-If the environment variable 'VIMRUNTIME' is unset or empty, the function tries to determine a usable directory in this order:
+If the environment variable `VIMRUNTIME` is unset or empty, the function tries to determine a usable directory in this order:
 
-  ./vim
-  $HOME/vim
-  /data/local/tmp/sysroot/usr/share/vim
-  /system/usr/share/vim
-  /system_ext/usr/share/vim
-  /product/usr/share/vim
+	./vim
+	$HOME/vim
+	/data/local/tmp/sysroot/usr/share/vim
+	/system/usr/share/vim
+	/system_ext/usr/share/vim
+	/product/usr/share/vim
 
 **Note:** This environment variable is used exclusively by **vim** and is provided here solely as an example.
