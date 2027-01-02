@@ -73,24 +73,7 @@ HOME             = /data/local/tmp/sysroot/home/shell
 
 To disable the new functionality, set the environment variable `ANDROID_ENV_WRAPPER_DISABLE` to **1** before starting the executable.
 
-
-To use the feature with an existing executable file without relinking it, you can use Android's preload feature.
-
-**Example:**
-```
-[shell@localhost /]$ VERBOSE=0 LD_PRELOAD=/data/local/tmp/libandroid_env_wrapper.so  /system_ext/bin/vim --version >/dev/null
-VLOG: HOME=/data/local/tmp/sysroot/home/shell (default, directory exists)
-VLOG: TERM=xterm-256color (default, TERM not set)
-VLOG: TERMINFO=/data/local/tmp/sysroot/etc/terminfo (default, directory exists)
-VLOG: TMUX_TMPDIR=/data/local/tmp (from TMPDIR/TMP)
-VLOG: SSL_CERT_FILE=/data/local/tmp/sysroot/etc/security/ca-certificates.crt (already set, kept)
-VLOG: VIMRUNTIME=/data/local/tmp/sysroot/usr/share/vim (default, directory exists)
-[shell@localhost /]$ 
-```
-
-In this case, however, you can also use a shell script to set the environment variables before running the executable file …
-
-
+----
 
 ## Build instructions
 
@@ -100,7 +83,7 @@ The script <a href="./make_test_env_wrapper.c.sh">make_test_env_wrapper.c.sh</a>
 
 The script <a href="./make_android_env_wrapper.so.sh">make_android_env_wrapper.so.sh</a> can be used to compile the dynamic library (*.so)
 
-
+----
 
 ## Supported environment variables
 <a name="environment_variables"></a>
@@ -169,6 +152,72 @@ If the environment variable `VIMRUNTIME` is unset or empty, the function tries t
 
 **Note:** This environment variable is used exclusively by **vim** and is provided here solely as an example.
 
+----
+
+## Using the constructor for an existing executable
+
+To use the feature with an existing executable file without relinking it, you can use Android's preload feature.
+
+**Example:**
+```
+[shell@localhost /]$ VERBOSE=0 LD_PRELOAD=/data/local/tmp/libandroid_env_wrapper.so  /system_ext/bin/vim --version >/dev/null
+VLOG: HOME=/data/local/tmp/sysroot/home/shell (default, directory exists)
+VLOG: TERM=xterm-256color (default, TERM not set)
+VLOG: TERMINFO=/data/local/tmp/sysroot/etc/terminfo (default, directory exists)
+VLOG: TMUX_TMPDIR=/data/local/tmp (from TMPDIR/TMP)
+VLOG: SSL_CERT_FILE=/data/local/tmp/sysroot/etc/security/ca-certificates.crt (already set, kept)
+VLOG: VIMRUNTIME=/data/local/tmp/sysroot/usr/share/vim (default, directory exists)
+[shell@localhost /]$ 
+```
+
+In this case, however, you can also use a shell script to set the environment variables before running the executable file …
+
+----
+
+Another way to use the constructor for an existing executable file is to add the library with the constructor to the list of libraries required by the binary file:
+
+```
+ASUS_I006D:/data/local/tmp $  patchelf --add-needed  libandroid_env_wrapper.so ./vim
+ASUS_I006D:/data/local/tmp $
+
+ASUS_I006D:/data/local/tmp $ myldd ./vim
+
+# Executing ldd "/data/local/tmp/./vim"
+   linux-vdso.so.1 => [vdso] (0x7d4e94a000)
+CANNOT LINK EXECUTABLE "linker64": library "libandroid_env_wrapper.so" not found: needed by main executable
+
+Libraries required by "/data/local/tmp/./vim" are:
+ libandroid_env_wrapper.so
+ libselinux.so
+ libncurses.so
+ libm.so
+ libc++.so
+ libc.so
+ libdl.so
+ASUS_I006D:/data/local/tmp $
+
+ASUS_I006D:/data/local/tmp $  ./vim
+CANNOT LINK EXECUTABLE "./vim": library "libandroid_env_wrapper.so" not found: needed by main executable
+1|ASUS_I006D:/data/local/tmp $
+
+ASUS_I006D:/data/local/tmp $ LD_LIBRARY_PATH=$PWD VERBOSE=0 ./vim --version >/dev/null                                                                                     
+VLOG: HOME=/ (already set, kept)
+VLOG: TERM=xterm-256color (already set, kept)
+VLOG: TERMINFO=/system_ext/etc/terminfo (already set, kept)
+VLOG: TMUX_TMPDIR=/data/local/tmp (from TMPDIR/TMP)
+VLOG: SSL_CERT_FILE=/etc/security/ca-certificates.crt (default, file exists)
+VLOG: VIMRUNTIME=/data/local/tmp/sysroot/usr/share/vim (default, directory exists)
+ASUS_I006D:/data/local/tmp $
+```
+
+A **patchelf** binary for **arm64** CPUs is available here: http://bnsmb.de/files/public/Android/binaries_for_arm64/patchelf-0.19.1
+
+
+----
+
 **Note**
 
 In the directory <a href="./v1.00">./v1.00</a> is my first attempt to solve the “problem”—the source file in that directory replaces the libc function `getenv` to implement the default values. In principle, this works; however, many programs also use other methods to read the environment, and then the program receives different values for the environment variables.
+
+----
+
